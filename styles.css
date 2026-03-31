@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+
+  /* COLORS */
+  --teal-500: hsl(179, 62%, 43%);
+  --teal-300: hsla(172, 65%, 51%, 0.733);
+  --btn-bg-color: hsl(71, 73%, 54%);
+  --main-bg-color: hsl(204, 43%, 93%);
+
+
+  /* TYPOGRAPHY */
+  --fsize-small: 16px;
+  --fweight-small: 400;
+  --fweight-large: 700;
+  --ffamily-global: "Karla", sans-serif;
+}
+
+html {
+  font-family: var(--ffamily-global);
+}
+
+body {
+  background-color: var(--main-bg-color);
+}
+
+.component-grid-container {
+  height: calc(100dvh - 60px);
+  display: grid;
+  place-content: center;
+  padding-inline: 1.5rem;
+}
+
+.grid-container {
+  max-width: 380px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 20px;
+}
+
+.grid{ 
+  padding: 1.5rem;
+}
+
+.first {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+.first h1 {
+  color: var(--teal-500);
+}
+
+.first .decription {
+  color: var(--btn-bg-color);
+}
+
+.first .info {
+  color: rgba(128, 128, 128, 0.733);
+}
+
+
+.second {
+  background-color: var(--teal-500);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.second .amount {
+  font-size: 32px;
+  font-weight: var(--fweight-large);
+}
+
+.second .subs {
+  color: rgba(243, 243, 243, 0.452);
+}
+
+.subs-des {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subs-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.second button {
+  width: 100%;
+  border: none;
+  padding: 1rem;
+  font-size: 16px;
+  background: var(--btn-bg-color);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 5px;
+  margin-top: 14px;
+  cursor: pointer;
+  box-shadow: 10px 10px 10px rgba(0,0,0,0.15);
+  transition: opacity 0.2s;
+}
+
+.second button:hover {
+  opacity: 0.9;
+}
+
+.third {
+  background-color: var(--teal-300);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.third .desc {
+  color: #ffffffad;
+  line-height: 1.5;
+}
+
+/* big screen */
+@media (min-width: 540px) {
+
+  .grid{ 
+    padding: 2.5rem;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "first first"
+      "second third";
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .first {
+    grid-area: first;
+  }
+
+  .second {
+    grid-area: second;
+  }
+
+  .third {
+    grid-area: third;
+  }
+}
